@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of $\\{1,\\ldots,n\\}$",
+      "id": "permutation-domain",
+      "lean_fragment": "p.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if there are no indices $1\\le i<i+1<j\\le n$ satisfying $\\pi_i=\\pi_j+1<\\pi_{i+1}$.",
+      "id": "fishburn",
+      "lean_fragment": "def EggeFishburn3214123.isFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids a classical pattern if it has no subsequence with the same relative order as the pattern.",
+      "id": "classical-avoidance",
+      "lean_fragment": "def EggeFishburn3214123.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two classes both avoid the classical patterns $321$ and $4123$. The first also avoids $1423$ and the second also avoids $3124$.",
+      "id": "avoidance-classes",
+      "lean_fragment": "def EggeFishburn3214123.avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ EggeFishburn3214123.isFishburn p ∧\n    ∀ pattern ∈ patterns, ¬ EggeFishburn3214123.occurs pattern p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the Fibonacci numbers by $F_0=F_1=1$ and $F_m=F_{m-1}+F_{m-2}$ for $m\\ge 2$. Egge conjectured that for every integer $n\\ge 1$,\n\n$$\n\\lvert F_n(321,1423,4123)\\rvert=\\lvert F_n(321,3124,4123)\\rvert=F_{n+1}-1.\n$$",
+      "id": "equation-42",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (EggeFishburn3214123.avoiders n [[3, 2, 1], [1, 4, 2, 3], [4, 1, 2, 3]]).ncard =\n      Nat.fib (n + 2) - 1 ∧\n    (EggeFishburn3214123.avoiders n [[3, 2, 1], [3, 1, 2, 4], [4, 1, 2, 3]]).ncard =\n      Nat.fib (n + 2) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2de80c083517cef74578ad0a6a0a8aa77daaef72",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts the two finite avoidance classes for every positive length and encodes the Fibonacci indexing used in the source.",
+      "credit": "Eric S. Egge, arXiv:2208.01484v1 (2022), §10, p. 39, Conjecture 10.17, equation (42). Yujie Du and Philip B. Zhang proved the two counts for every n ≥ 1 in arXiv:2302.13767v3 (2024), Theorems 3.12 and 3.15.",
+      "motivation": "Egge’s equation (42) gives a common Fibonacci count for two classes of Fishburn permutations avoiding 321 and 4123.",
+      "statement": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of $\\{1,\\ldots,n\\}$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ satisfying $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if it has no subsequence with the same relative order as the pattern. Write $F_n(\\sigma_1,\\ldots,\\sigma_k)$ for the set of length-$n$ Fishburn permutations avoiding each classical pattern $\\sigma_1,\\ldots,\\sigma_k$.\n\nDefine the Fibonacci numbers by $F_0=F_1=1$ and $F_m=F_{m-1}+F_{m-2}$ for $m\\ge 2$. Egge conjectured that for every integer $n\\ge 1$,\n\n$$\n\\lvert F_n(321,1423,4123)\\rvert=\\lvert F_n(321,3124,4123)\\rvert=F_{n+1}-1.\n$$",
+      "title": "Egge’s Conjecture 10.17, equation (42), on Fibonacci counts of Fishburn permutations avoiding 321 and 4123"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留对所有正整数长度的量词，两类置换的经典模式避免条件，以及原文的 Fibonacci 数列索引。",
+      "credit": "Eric S. Egge 于 2022 年在 arXiv:2208.01484v1 第 39 页提出式 (42)。Yujie Du 和 Philip B. Zhang 在 arXiv:2302.13767v3 的定理 3.12 和 3.15 中证明了全部范围。",
+      "motivation": "Egge 猜想 10.17 式 (42) 给出了避免 321 和 4123 的两类 Fishburn 置换的共同 Fibonacci 计数。",
+      "statement": "设 $\\pi=\\pi_1\\cdots\\pi_n$ 是 $\\{1,\\ldots,n\\}$ 的置换。若不存在下标 $1\\le i<i+1<j\\le n$ 满足 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若置换没有与某个经典模式相对大小次序相同的子序列，则称该置换避免这个模式。记 $F_n(\\sigma_1,\\ldots,\\sigma_k)$ 为同时避免所有经典模式 $\\sigma_1,\\ldots,\\sigma_k$ 的长为 $n$ 的 Fishburn 置换集合。\n\nFibonacci 数定义为 $F_0=F_1=1$，当 $m\\ge 2$ 时 $F_m=F_{m-1}+F_{m-2}$。Egge 猜想，对每个整数 $n\\ge 1$ 都有\n\n$$\n\\lvert F_n(321,1423,4123)\\rvert=\\lvert F_n(321,3124,4123)\\rvert=F_{n+1}-1.\n$$",
+      "title": "Egge 猜想 10.17 式 (42) 中避免 321 和 4123 的两类 Fishburn 置换的 Fibonacci 计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-082700-5603-EggeFishburn3214123",
+  "review_scope": {
+    "boundary_cases": "Both class sizes are 1, 2 and 4 at lengths 1, 2 and 3. The length-zero class sizes are both 1 and the formula gives 0 there.",
+    "correspondence": {
+      "conclusion": "Each finite class has cardinality Nat.fib (n + 2) − 1. The conjunction gives the printed chain of equalities.",
+      "correspondence": "List.Perm models permutations of [1,…,n]. Bounded zero-based indices model the Fishburn restriction. A strictly increasing rank map and List.Sublist model classical occurrence. Set.ncard counts the finite classes.",
+      "definitions": "Egge §1 pp. 1 and 3 gives the Fishburn restriction and classical avoidance. §1 p. 4 and §7 p. 24 give the Fibonacci convention.",
+      "hypotheses": "The length satisfies n ≥ 1. Both classes impose Fishburn and avoid 321 and 4123. The additional avoided patterns are 1423 and 3124, respectively.",
+      "reviewer": "site-review-HFzeG668GTFt_tgmxfZZKPG0jaGgycTNz6HZjmZEgfY",
+      "scope": "The target covers both equalities of equation (42). Equations (38)–(41) and (43) specify other classes and counts.",
+      "source_statement": "Eric S. Egge, arXiv:2208.01484v1 (2022), §10, p. 39, Conjecture 10.17, equation (42), https://arxiv.org/html/2208.01484v1#S10.E42. Both counts are F_(n+1) − 1 for every n ≥ 1."
+    },
+    "dependencies": "The exact frozen target compiled with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Lean checks also establish finiteness, the Fibonacci index shift and equivalence with FishburnDefs.avoiders at TrureTuring 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+    "domains": "Positive natural lengths, one-line permutations of [1,…,n], and the classical patterns 321, 1423, 3124 and 4123.",
+    "nonvacuity": "The increasing permutation belongs to each class at every length. Both classes are finite subsets of the permutations of [1,…,n].",
+    "preparer": "site-publication-2de80c083517cef74578ad0a6a0a8aa77daaef72",
+    "reviewer": "site-review-HFzeG668GTFt_tgmxfZZKPG0jaGgycTNz6HZjmZEgfY",
+    "source_sha256": "7d4a65603741ef12674522a764acb5418aea8dc8029b4aa558348a8f32d1be5c",
+    "target_digest": "b7f11b0fe854fa023d6b5c40c2a54e5fe195f376902bbae8089b5656d99d0ada"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "§10, Conjecture 10.17, equation (42), p. 39. §1, pp. 1 and 3, defines Fishburn permutations and classical pattern avoidance. §1, p. 4, and §7, p. 24, give the Fibonacci indexing.",
+    "path": "README.md",
+    "prior_credit": "Eric S. Egge proposed equation (42) in 2022 and reported checking it through n = 20. Yujie Du and Philip B. Zhang proved the two equalities for every n ≥ 1 in Theorems 3.12 and 3.15 of arXiv:2302.13767v3 (2024), using the same Fibonacci indexing.",
+    "revision": "2de80c083517cef74578ad0a6a0a8aa77daaef72",
+    "sha256": "7d4a65603741ef12674522a764acb5418aea8dc8029b4aa558348a8f32d1be5c"
+  },
+  "source_digest": "7d4a65603741ef12674522a764acb5418aea8dc8029b4aa558348a8f32d1be5c",
+  "sources": {
+    "README.md": {
+      "sha256": "7d4a65603741ef12674522a764acb5418aea8dc8029b4aa558348a8f32d1be5c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Perm.Basic\nimport Mathlib.Data.Nat.Fib.Basic\nimport Mathlib.Data.Set.Card\n\n/- The Fishburn and classical containment predicates follow the TrureTuring\n   FishburnDefs and NonnestingDefs modules (Apache-2.0), at\n   83f09341cbb0bcc9a12ebf34cc5329ef751faf20. -/\n\n/-- A Fishburn permutation has no adjacent ascent whose first entry has its\nimmediate predecessor in value at a later position. List indices start at zero. -/\ndef EggeFishburn3214123.isFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)\n\n/-- A classical permutation pattern occurs if replacing its ranks by strictly\nincreasing values produces a sublist of the permutation. -/\ndef EggeFishburn3214123.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p\n\n/-- Fishburn permutations of the integers 1 through n avoiding every listed\nclassical pattern. -/\ndef EggeFishburn3214123.avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ EggeFishburn3214123.isFishburn p ∧\n    ∀ pattern ∈ patterns, ¬ EggeFishburn3214123.occurs pattern p}\n\n/-- Egge, arXiv:2208.01484v1, Conjecture 10.17, equation (42).\nEgge's Fibonacci number F_k is Nat.fib (k + 1), since F_0 = F_1 = 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (EggeFishburn3214123.avoiders n [[3, 2, 1], [1, 4, 2, 3], [4, 1, 2, 3]]).ncard =\n      Nat.fib (n + 2) - 1 ∧\n    (EggeFishburn3214123.avoiders n [[3, 2, 1], [3, 1, 2, 4], [4, 1, 2, 3]]).ncard =\n      Nat.fib (n + 2) - 1\n",
+    "state": "preparing",
+    "target_digest": "b7f11b0fe854fa023d6b5c40c2a54e5fe195f376902bbae8089b5656d99d0ada"
+  },
+  "target_id": "proposition"
+}
