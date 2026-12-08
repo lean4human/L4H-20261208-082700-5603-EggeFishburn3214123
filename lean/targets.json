@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-082700-5603-EggeFishburn3214123",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of $\\{1,\\ldots,n\\}$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ satisfying $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if it has no subsequence with the same relative order as the pattern. Write $F_n(\\sigma_1,\\ldots,\\sigma_k)$ for the set of length-$n$ Fishburn permutations avoiding each classical pattern $\\sigma_1,\\ldots,\\sigma_k$.\n\nDefine the Fibonacci numbers by $F_0=F_1=1$ and $F_m=F_{m-1}+F_{m-2}$ for $m\\ge 2$. Egge conjectured that for every integer $n\\ge 1$,\n\n$$\n\\lvert F_n(321,1423,4123)\\rvert=\\lvert F_n(321,3124,4123)\\rvert=F_{n+1}-1.\n$$",
+          "title": "Egge’s Conjecture 10.17, equation (42), on Fibonacci counts of Fishburn permutations avoiding 321 and 4123",
+          "value": "The formula gives a common Fibonacci enumeration for two Fishburn classes defined by different classical patterns."
+        },
+        "zh": {
+          "statement": "设 $\\pi=\\pi_1\\cdots\\pi_n$ 是 $\\{1,\\ldots,n\\}$ 的置换。若不存在下标 $1\\le i<i+1<j\\le n$ 满足 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若置换没有与某个经典模式相对大小次序相同的子序列，则称该置换避免这个模式。记 $F_n(\\sigma_1,\\ldots,\\sigma_k)$ 为同时避免所有经典模式 $\\sigma_1,\\ldots,\\sigma_k$ 的长为 $n$ 的 Fishburn 置换集合。\n\nFibonacci 数定义为 $F_0=F_1=1$，当 $m\\ge 2$ 时 $F_m=F_{m-1}+F_{m-2}$。Egge 猜想，对每个整数 $n\\ge 1$ 都有\n\n$$\n\\lvert F_n(321,1423,4123)\\rvert=\\lvert F_n(321,3124,4123)\\rvert=F_{n+1}-1.\n$$",
+          "title": "Egge 猜想 10.17 式 (42) 中避免 321 和 4123 的两类 Fishburn 置换的 Fibonacci 计数",
+          "value": "该公式给出了由不同经典模式定义的两类 Fishburn 置换的共同 Fibonacci 计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.17, equation (42), p. 39. §1, pp. 1 and 3, defines Fishburn permutations and classical pattern avoidance. §1, p. 4, and §7, p. 24, give the Fibonacci indexing.",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge proposed equation (42) in 2022 and reported checking it through n = 20. Yujie Du and Philip B. Zhang proved the two equalities for every n ≥ 1 in Theorems 3.12 and 3.15 of arXiv:2302.13767v3 (2024), using the same Fibonacci indexing.",
+        "revision": "2de80c083517cef74578ad0a6a0a8aa77daaef72",
+        "sha256": "7d4a65603741ef12674522a764acb5418aea8dc8029b4aa558348a8f32d1be5c"
+      },
+      "state": "preparing",
+      "target_digest": "b7f11b0fe854fa023d6b5c40c2a54e5fe195f376902bbae8089b5656d99d0ada"
+    }
+  }
 }
