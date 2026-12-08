@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the underlying permutation is [1].",
+      "clause": "permutation-domain",
+      "conclusion": "The lists are exactly the one-line permutations of [1,…,n].",
+      "definitions": "List.range' 1 n lists precisely 1 through n. List.Perm preserves every multiplicity.",
+      "dependencies": "The finite list of permutations of List.range' 1 n contains every admitted list.",
+      "hypotheses": "Every listed value occurs once. The list has length n.",
+      "nonvacuity": "List.range' 1 n itself satisfies List.Perm.",
+      "quantifiers": "At each n in the stated range, the class ranges over natural-valued lists.",
+      "scope_and_credit": "Egge’s one-line notation and F_n convention appear in §1 pp. 1 and 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths 1 and 2 no such triple exists. At length 3 the permutation 231 contains this triple.",
+      "clause": "fishburn",
+      "conclusion": "The predicate excludes the bivincular pattern (231, {1}, {1}) of Egge §1.",
+      "definitions": "Exactly the two relations π_i = π_j + 1 and π_j + 1 < π_(i+1) define the forbidden triple.",
+      "dependencies": "The definition agrees with the fixed upstream FishburnDefs.IsFishburn by reduction.",
+      "hypotheses": "The bounds i + 1 < j and j < p.length put all three List.getD reads in bounds.",
+      "nonvacuity": "The increasing permutation satisfies the predicate since later entries are larger.",
+      "quantifiers": "For all natural positions i and j the bounded triple uses positions i, i + 1 and j.",
+      "scope_and_credit": "The convention is Egge §1 p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-four pattern has no occurrence at lengths at most three.",
+      "clause": "classical-avoidance",
+      "conclusion": "The occurrence predicate is equivalent to a subsequence with the pattern’s relative order.",
+      "definitions": "Adjacent rank inequalities make the map strictly increasing on the used ranks. Sublist allows gaps.",
+      "dependencies": "The equivalence with the fixed NonnestingDefs.Occurs compiled.",
+      "hypotheses": "Each pattern uses every rank 1 through its length exactly once, so membership of each rank image follows from the mapped sublist.",
+      "nonvacuity": "The four listed patterns contain descents, so the increasing lists avoid them.",
+      "quantifiers": "An occurrence has an existential rank assignment and an order-preserving sublist. Avoidance negates occurrence for each listed pattern.",
+      "scope_and_credit": "This is the classical containment of Egge §1 p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both class sizes are 1, 2 and 4 at lengths 1, 2 and 3. The length-zero class sizes are both 1 and the formula gives 0 there.",
+      "clause": "avoidance-classes",
+      "conclusion": "Set.ncard gives the finite cardinality of each source class.",
+      "definitions": "The two lists of ranks encode {321,1423,4123} and {321,3124,4123}.",
+      "dependencies": "The frozen avoiders agree extensionally with FishburnDefs.avoiders. Finite cardinality was checked in Lean.",
+      "hypotheses": "Membership is conjunction of List.Perm, the Fishburn restriction and simultaneous classical avoidance.",
+      "nonvacuity": "The increasing permutation belongs to each class at every length. Both classes are finite subsets of the permutations of [1,…,n].",
+      "quantifiers": "The two sets are defined independently at every n and their conditions quantify over every listed classical pattern.",
+      "scope_and_credit": "These are the two classes in equation (42). Equation (41) instead excludes both 1423 and 3124 within one class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both class sizes are 1, 2 and 4 at lengths 1, 2 and 3. The length-zero class sizes are both 1 and the formula gives 0 there.",
+      "clause": "equation-42",
+      "conclusion": "The two equalities to Nat.fib (n + 2) − 1 give the full chained equality, with natural subtraction valid since Nat.fib (n + 2) ≥ 1.",
+      "definitions": "Egge’s F_m is Nat.fib (m + 1) by the two initial values and the shared recurrence.",
+      "dependencies": "Lean checks the index shift and the arithmetic sum and recurrence. Independent finite enumeration checked both counts and the proposed decompositions through n = 8.",
+      "hypotheses": "The only bound on the length is 1 ≤ n. Both class counts use the same Fibonacci convention.",
+      "nonvacuity": "The increasing permutation belongs to each class at every length. Both classes are finite subsets of the permutations of [1,…,n].",
+      "quantifiers": "The universal quantifier covers every natural n ≥ 1, corresponding to all positive integer lengths.",
+      "scope_and_credit": "Eric S. Egge, arXiv:2208.01484v1 (2022), §10, p. 39, Conjecture 10.17, equation (42). Yujie Du and Philip B. Zhang proved the two counts for every n ≥ 1 in arXiv:2302.13767v3 (2024), Theorems 3.12 and 3.15.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d958b184c6b01bb620418631499fe5cee18a72178a1f802d7a5d1eb08e791e3b",
+  "repository": "lean4human/L4H-20261208-082700-5603-EggeFishburn3214123",
+  "reviewer_operation": "site-review-HFzeG668GTFt_tgmxfZZKPG0jaGgycTNz6HZjmZEgfY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read Egge’s fixed v1 PDF on pp. 1, 3–4, 24 and 39 and checked its HTML equation anchor. Both avoidance classes, positive lengths, the Fishburn condition, classical occurrences and the Fibonacci convention are carried by the frozen English manuscript, the published English and Chinese text and the exact formal target. The official and preparation Lean files have the same SHA-256 as the review context. The original attribution is Eric S. Egge (2022), who reported checking through n = 20. Yujie Du and Philip B. Zhang proved the two counts for every n ≥ 1 in arXiv:2302.13767v3 (2024), Theorems 3.12 and 3.15. The frozen Lean environment compiled the target and the definition and arithmetic checks. The cardinality bijections still need Lean proofs.",
+  "source_digest": "7d4a65603741ef12674522a764acb5418aea8dc8029b4aa558348a8f32d1be5c",
+  "target_id": "proposition"
+}

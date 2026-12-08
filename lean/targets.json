@@ -24,6 +24,30 @@
           "value": "该公式给出了由不同经典模式定义的两类 Fishburn 置换的共同 Fibonacci 计数。"
         }
       },
+      "review": {
+        "boundary_cases": "Both class sizes are 1, 2 and 4 at lengths 1, 2 and 3. The length-zero class sizes are both 1 and the formula gives 0 there.",
+        "correspondence": {
+          "conclusion": "Each finite class has cardinality Nat.fib (n + 2) − 1. The conjunction gives the printed chain of equalities.",
+          "correspondence": "List.Perm models permutations of [1,…,n]. Bounded zero-based indices model the Fishburn restriction. A strictly increasing rank map and List.Sublist model classical occurrence. Set.ncard counts the finite classes.",
+          "definitions": "Egge §1 pp. 1 and 3 gives the Fishburn restriction and classical avoidance. §1 p. 4 and §7 p. 24 give the Fibonacci convention.",
+          "hypotheses": "The length satisfies n ≥ 1. Both classes impose Fishburn and avoid 321 and 4123. The additional avoided patterns are 1423 and 3124, respectively.",
+          "reviewer": "site-review-HFzeG668GTFt_tgmxfZZKPG0jaGgycTNz6HZjmZEgfY",
+          "scope": "The target covers both equalities of equation (42). Equations (38)–(41) and (43) specify other classes and counts.",
+          "source_statement": "Eric S. Egge, arXiv:2208.01484v1 (2022), §10, p. 39, Conjecture 10.17, equation (42), https://arxiv.org/html/2208.01484v1#S10.E42. Both counts are F_(n+1) − 1 for every n ≥ 1."
+        },
+        "dependencies": "The exact frozen target compiled with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Lean checks also establish finiteness, the Fibonacci index shift and equivalence with FishburnDefs.avoiders at TrureTuring 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+        "domains": "Positive natural lengths, one-line permutations of [1,…,n], and the classical patterns 321, 1423, 3124 and 4123.",
+        "evidence": {
+          "audit_sha256": "12325e41a01b205c62617f4b2c5373b7434db42ecf5532fc9c7d657187aba326",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d958b184c6b01bb620418631499fe5cee18a72178a1f802d7a5d1eb08e791e3b"
+        },
+        "nonvacuity": "The increasing permutation belongs to each class at every length. Both classes are finite subsets of the permutations of [1,…,n].",
+        "preparer": "site-publication-2de80c083517cef74578ad0a6a0a8aa77daaef72",
+        "reviewer": "site-review-HFzeG668GTFt_tgmxfZZKPG0jaGgycTNz6HZjmZEgfY",
+        "source_sha256": "7d4a65603741ef12674522a764acb5418aea8dc8029b4aa558348a8f32d1be5c",
+        "target_digest": "b7f11b0fe854fa023d6b5c40c2a54e5fe195f376902bbae8089b5656d99d0ada"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "2de80c083517cef74578ad0a6a0a8aa77daaef72",
         "sha256": "7d4a65603741ef12674522a764acb5418aea8dc8029b4aa558348a8f32d1be5c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7f11b0fe854fa023d6b5c40c2a54e5fe195f376902bbae8089b5656d99d0ada"
     }
   }
